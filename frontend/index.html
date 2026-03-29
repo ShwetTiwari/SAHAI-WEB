@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SAHAI — Your wellness companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="hnav">
+  <div class="hlogo" onclick="document.getElementById('s-hero').scrollIntoView();">
+    <div class="hlogo-mark">🌿</div>
+    <span class="hlogo-txt">SAHAI</span>
+  </div>
+  <button class="vnav">
+    <span class="vdot on"></span>
+    <span id="vlabel">System Online</span>
+  </button>
+</nav>
+
+<!-- Nav dots -->
+<div class="ndots">
+  <button class="ndot on" onclick="document.getElementById('s-hero').scrollIntoView();"></button>
+  <button class="ndot" onclick="document.getElementById('s-well').scrollIntoView();"></button>
+  <button class="ndot" onclick="document.getElementById('s-analyze').scrollIntoView();"></button>
+  <button class="ndot" onclick="document.getElementById('s-res').scrollIntoView();"></button>
+</div>
+
+<!-- Passive mood orb -->
+<div class="orb-wrap">
+  <div class="orb calm"></div>
+  <span class="orb-label">ambient</span>
+</div>
+
+<!-- SECTION 1: HERO -->
+<section class="sec vis" id="s-hero">
+  <div class="particles"></div>
+  <div class="hero-c">
+    <div class="remi-c"><div class="remi-b">🌿</div></div>
+    <p class="eyebrow">Meet SAHAI · Your wellness companion</p>
+    <h1 class="h1">Your mind deserves<br/>a <span>safe place</span> too</h1>
+    <p class="hsub">SAHAI is a gentle space to check in with yourself. Text, speak, or express yourself — and feel genuinely heard.</p>
+    <div class="hcta">
+      <button class="btn btn-p" onclick="document.getElementById('s-analyze').scrollIntoView();">Check In Now</button>
+      <button class="btn btn-s" onclick="document.getElementById('s-well').scrollIntoView();">Explore SAHAI</button>
+    </div>
+    <div class="stats">
+      <div><div class="stat-n" style="color:var(--gd)">322M+</div><div class="stat-l">people experience low mood globally</div></div>
+      <div><div class="stat-n" style="color:var(--sm)">1 in 4</div><div class="stat-l">people feel this way at some point</div></div>
+      <div><div class="stat-n" style="color:var(--gm)">You</div><div class="stat-l">are not alone in this</div></div>
+    </div>
+  </div>
+  <button class="btn btn-g btn-sm" style="position:absolute;bottom:28px;" onclick="document.getElementById('s-well').scrollIntoView();">Explore ↓</button>
+</section>
+
+
+<!-- SECTION 2: WELLNESS -->
+<section class="sec" id="s-well">
+  <div class="mc">
+    <div class="tc" style="margin-bottom:36px;">
+      <p class="eyebrow">Wellness tools</p>
+      <h2 class="stitle">A little goes a long way</h2>
+      <p class="ssub">Small moments of care add up. Pick what feels right today.</p>
+    </div>
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="wci">🌬️</div><div class="wct">Box breathing</div>
+        <div class="wcd">4 counts in · 4 hold · 6 out. Calms your nervous system in under 2 minutes.</div>
+        <div class="bring exh" id="bring"><span id="btxt">Ready</span></div>
+        <button class="btn btn-g btn-sm mt2" id="bbtn" onclick="startBreathing()">Start</button>
+      </div>
+      <div class="wcard">
+        <div class="wci">💫</div><div class="wct">Daily affirmation</div>
+        <div class="wcd">Tap the card whenever you need a reminder of your worth.</div>
+        <div class="aff-card" id="aff-txt" onclick="loadAffirmation()" style="transition:opacity 0.28s;min-height:80px;">Loading...</div>
+        <div class="aff-sub">Tap for a new affirmation</div>
+      </div>
+      <div class="wcard">
+        <div class="wci">😄</div><div class="wct">Today's vibe check</div>
+        <div class="wcd">Laughter is genuinely good medicine. No cap.</div>
+        <div class="mbox" id="meme-c"><div class="mt">loading...</div><div class="mb">one moment</div></div>
+        <button class="btn btn-g btn-sm mt2" onclick="loadMeme()">Next one →</button>
+      </div>
+      <div class="wcard">
+        <div class="wci">📖</div><div class="wct">Gratitude journal</div>
+        <div class="wcd">Write one thing you're grateful for today, however small.</div>
+        <textarea class="ginp" id="ginp" placeholder="Today I'm grateful for..." rows="3"></textarea>
+        <div class="gsav" id="gsav">✓ Saved</div>
+        <button class="btn btn-g btn-sm mt2" onclick="saveGratitude()">Save it</button>
+      </div>
+    </div>
+    <div class="qbanner"><div class="qt" id="qt">"Be gentle with yourself. You are a child of the universe, no less than the trees and the stars."</div><div class="qa" id="qa">— Max Ehrmann</div></div>
+    <div class="tc mt6"><button class="btn btn-p" onclick="document.getElementById('s-analyze').scrollIntoView();">Ready to check in with SAHAI?</button></div>
+  </div>
+</section>
+
+
+<!-- SECTION 3: DEPRESSION DETECTION -->
+<section class="sec" id="s-analyze">
+  <div class="tc" style="margin-bottom:18px;">
+    <p class="eyebrow">Your Companion</p>
+    <h2 class="stitle" style="font-size:clamp(20px,4vw,32px);">Check in with SAHAI</h2>
+    <p style="font-size:13px;color:var(--tmu);">Choose a modality to begin. All processing is secure.</p>
+  </div>
+
+  <div class="cwrap">
+    <div class="cbox">
+      <div class="chead">
+        <div class="rav">🌿</div>
+        <div>
+          <div class="rn">SAHAI Network</div>
+          <div class="rs"><span class="sdot" id="mode-dot"></span><span id="mode-text">Text Journal Mode</span></div>
+        </div>
+        <div class="phdots" title="Available Modes" style="gap:7px;">
+          <button class="mbtn on" id="tab-text">Text</button>
+          <button class="mbtn" id="tab-voice">Voice</button>
+          <button class="mbtn" id="tab-video">Video</button>
+          <button class="mbtn" id="tab-ensemble">Ensemble</button>
+        </div>
+      </div>
+
+      <div class="cmsgs" id="cmsgs" style="justify-content: center; align-items: center; position:relative;">
+        
+        <!-- TEXT MODE -->
+        <div id="mode-text-ui" style="width: 100%; text-align: center;">
+          <div style="font-size:32px;margin-bottom:9px;">📝</div>
+          <div style="font-size:13px;color:var(--tmu);line-height:1.7;margin-bottom:14px;">
+            Write a short journal entry. SAHAI will gently analyze the underlying emotions.
+          </div>
+          <textarea class="cin" id="journal-input" placeholder="Type your journal entry here..." rows="4" style="width: 90%; max-height: 150px; min-height: 100px; padding: 12px; margin-bottom: 15px; border-radius: 12px;"></textarea>
+        </div>
+
+        <!-- VOICE MODE -->
+        <div id="mode-voice-ui" style="width: 100%; text-align: center; display: none;">
+          <div style="font-size:32px;margin-bottom:9px;">🎙️</div>
+          <div style="font-size:13px;color:var(--tmu);line-height:1.7;margin-bottom:14px;">
+            Speak your mind freely. SAHAI evaluates acoustic resonance and transcribes your voice.
+          </div>
+          <div class="micb" id="record-audio-btn" style="margin: 0 auto 10px; width: 64px; height: 64px; font-size: 24px;">🎤</div>
+          <div style="font-size:11px;color:var(--tl);" id="audio-status">Tap to start recording</div>
+        </div>
+
+        <!-- VIDEO MODE -->
+        <div id="mode-video-ui" style="width: 100%; text-align: center; display: none;">
+          <div style="font-size:32px;margin-bottom:9px;">📷</div>
+          <div style="font-size:13px;color:var(--tmu);line-height:1.7;margin-bottom:14px;">
+            Record your facial expressions. SAHAI evaluates subtle micro-expressions via DeepFace.
+          </div>
+          <div class="micb" id="record-video-btn" style="margin: 0 auto 10px; width: 64px; height: 64px; font-size: 24px;">🎥</div>
+          <div style="font-size:11px;color:var(--tl);" id="video-status">Tap to record video</div>
+        </div>
+
+        <!-- ENSEMBLE MODE -->
+        <div id="mode-ensemble-ui" style="width: 100%; text-align: center; display: none;">
+          <div style="font-size:32px;margin-bottom:9px;">🧠</div>
+          <div style="font-size:13px;color:var(--tmu);line-height:1.7;margin-bottom:14px;">
+            The ultimate multimodal check-in. Type an entry, then hit record to capture your voice+face simultaneously.
+          </div>
+          <textarea class="cin" id="ensemble-journal" placeholder="Type your journal entry here first..." rows="2" style="width: 90%; max-height: 70px; min-height: 70px; padding: 12px; margin-bottom: 15px; border-radius: 12px;"></textarea>
+          
+          <div class="micb" id="record-ensemble-btn" style="margin: 0 auto 10px; width: 64px; height: 64px; font-size: 24px;">🎬</div>
+          <div style="font-size:11px;color:var(--tl);" id="ensemble-status">Tap to record Voice + Video</div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" style="display:none; position:absolute; inset:0; background:rgba(255,255,255,0.9); z-index:10; align-items:center; justify-content:center; flex-direction:column;">
+            <div class="spin" style="border-color:var(--gp); border-top-color:var(--gd); width: 32px; height: 32px; border-width: 4px; margin-bottom: 12px;"></div>
+            <div style="color:var(--gd); font-weight: 600;">Evaluating Energy...</div>
+        </div>
+
+      </div>
+
+      <div class="cinrow" style="text-align: center; border-top: 1px solid var(--br); padding: 16px;">
+          <button class="btn btn-p" id="analyze-btn" style="width: 100%; justify-content: center; font-size: 15px;">Reflect & Analyze</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="cside">
+      <!-- Live capture status -->
+      <div class="sc">
+        <div class="st">Live capture</div>
+        <div class="live-bar">
+          <div class="live-ind" id="mic-active" style="display:none;"><span class="live-dot"></span>Mic active</div>
+          <div class="live-ind" id="cam-active" style="display:none;"><span class="live-dot"></span>Camera active</div>
+          <div style="font-size:10px;color:var(--tl);" id="cam-active-off">Awaiting interaction...</div>
+        </div>
+      </div>
+
+      <!-- Camera Preview -->
+      <div class="sc">
+        <div class="st">Camera preview</div>
+        <div class="camb">
+          <video id="webcam-feed" autoplay muted playsinline></video>
+          <video id="video-playback" controls style="display:none;"></video>
+          <div class="coff" id="cov"><span>📷</span><span>Camera off</span></div>
+          <div class="crec" id="crec-ind"><span class="rdot"></span><span id="rec-timer">REC 0:00 / 2:00</span></div>
+        </div>
+        <div class="cst" id="cst">Preview opens in Video or Ensemble mode</div>
+      </div>
+
+      <!-- Safety Notice -->
+      <div class="sc">
+        <div class="st">Safety Notice</div>
+        <div class="priv" style="background:var(--w); border:none; padding:0;">
+          🔒 All processing is local. Recordings are capped at <strong>2 minutes maximum</strong>. Never stored permanently.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 4: RESULT -->
+<section class="sec" id="s-res">
+  <div class="rwrap">
+    <p class="eyebrow" style="margin-bottom:14px;">Your SAHAI Reflection</p>
+    <div class="vring" style="--pct:0%;" id="result-ring">
+      <div class="vinn"><div class="vnum" id="vnum">0</div><div class="vlbl">% distress</div></div>
+    </div>
+    <h2 class="wls" id="wls">Balancing</h2>
+    <p class="wlm" id="wlm">Analyzing your results...</p>
+    
+    <!-- Modality contribution row -->
+    <div class="mod-row" id="modality-row">
+      <span class="mod-tag off" id="tag-text">💬 text —</span>
+      <span class="mod-tag off" id="tag-audio">🎙️ audio —</span>
+      <span class="mod-tag off" id="tag-video">📷 video —</span>
+    </div>
+    
+    <!-- Therapeutic Injection box -->
+    <div class="tgrid" id="tc" style="grid-template-columns: 1fr;">
+      <div class="tcard" id="therapy-card" style="display:none; justify-content: center; text-align: center; border-color: var(--gs); background: var(--gmi); font-size: 14px; font-weight: 500;">
+          <span class="tico">🌿</span><span id="therapy-content">Therapeutic advice</span>
+      </div>
+    </div>
+
+    <!-- Emotion Pills -->
+    <div id="emotions-pills" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom: 24px;"></div>
+
+    <div class="rbtns">
+      <button class="btn btn-p" onclick="document.getElementById('s-analyze').scrollIntoView(); resetApp();">Check in again</button>
+      <button class="btn btn-s" id="download-report-btn">Download PDF Report</button>
+    </div>
+    <p class="rnote">SAHAI is a supportive AI companion, not a clinical service. If you're going through a difficult time, please speak with someone you trust or a mental health professional.</p>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

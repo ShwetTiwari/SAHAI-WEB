@@ -1,0 +1,31 @@
+# Python 3.11 Slim as a reliable deployment base
+FROM python:3.11-slim
+
+# Set working directory inside Render
+WORKDIR /app
+
+# Install native system dependencies needed by Librosa (libsndfile1) and FFMPEG hooks
+RUN apt-get update && apt-get install -y \
+    libsndfile1 \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the explicitly thinned out requirements to stay safely under 512MB RAM
+COPY backend/requirements-render.txt ./requirements.txt
+
+# Install explicitly cached python packages
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Create HuggingFace cache directories structurally
+ENV TRANSFORMERS_CACHE=/app/.cache/huggingface
+RUN mkdir -p /app/.cache/huggingface && chmod -R 777 /app/.cache
+
+# Copy project files directly into the active container
+COPY backend/ backend/
+COPY frontend/ frontend/
+
+# Final chmod sweep for reading rights
+RUN chmod -R 755 /app
+
+# Boot sequence natively injecting the Render dynamic hardware port via uvicorn
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
