@@ -5,7 +5,8 @@ import numpy as np
 import librosa
 import soundfile as sf
 import gc
-import tensorflow as tf
+import warnings
+warnings.filterwarnings("ignore")
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -18,6 +19,7 @@ from fpdf import FPDF
 try:
     import cv2
     from deepface import DeepFace
+    import tensorflow as tf
     VIDEO_ENABLED = True
 except ImportError:
     print("[Backend] OpenCV or DeepFace not found. Running in LITE mode (Text+Audio only).")
@@ -179,7 +181,8 @@ async def analyze_video(file: UploadFile = File(...)):
         
         # Free memory forcibly before processing array
         gc.collect()
-        tf.keras.backend.clear_session()
+        if 'tf' in globals():
+            tf.keras.backend.clear_session()
         
         if not frames:
             return {"error": "Failed to extract video frames for DeepFace."}
@@ -297,7 +300,8 @@ async def analyze_ensemble(
             
             # GC Flush
             gc.collect()
-            tf.keras.backend.clear_session()
+            if 'tf' in globals():
+                tf.keras.backend.clear_session()
             
             if valid_frames > 0:
                 v_distress = float(v_distress / valid_frames)
